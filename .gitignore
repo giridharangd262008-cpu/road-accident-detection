@@ -1,0 +1,24 @@
+# Python
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Datasets
+Road Accident.v1-1.yolov8/
+
+# Logs & Media
+*.log
+app/logs/
+app/media/
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

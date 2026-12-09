@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Media - Road Accident Detection System</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">🚗 Road Accident Detection</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Dashboard</a>
+                <a href="/upload" class="nav-link active">Upload</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="upload-section">
+            <h1>Upload Video or Image</h1>
+            <p class="subtitle">Upload media files for AI-powered accident detection</p>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <h3>Drag & Drop Files Here</h3>
+                <p>or click to browse</p>
+                <input type="file" id="fileInput" accept=".mp4,.avi,.mov,.jpg,.jpeg,.png" hidden>
+                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                    Select File
+                </button>
+                <div class="file-requirements">
+                    <p><strong>Supported formats:</strong></p>
+                    <ul>
+                        <li>Videos: .mp4, .avi, .mov (max 500MB)</li>
+                        <li>Images: .jpg, .jpeg, .png (max 20MB)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="selected-file" id="selectedFile" style="display: none;">
+                <h3>Selected File:</h3>
+                <div class="file-info">
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                    <button class="btn btn-secondary" onclick="clearFile()">Clear</button>
+                </div>
+            </div>
+
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <h3>Upload Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Uploading...</p>
+            </div>
+
+            <div class="processing-status" id="processingStatus" style="display: none;">
+                <h3>Processing Status</h3>
+                <div class="status-card">
+                    <div class="status-icon" id="statusIcon">⏳</div>
+                    <div class="status-info">
+                        <p class="status-text" id="statusText">Processing started...</p>
+                        <p class="status-detail" id="statusDetail"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upload-actions">
+                <button class="btn btn-primary btn-large" id="uploadBtn" onclick="uploadFile()" disabled>
+                    Upload and Process
+                </button>
+            </div>
+
+            <div class="alert" id="alertMessage" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/upload.js"></script>
+</body>
+</html>

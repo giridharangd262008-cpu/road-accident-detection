@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Road Accident Detection System</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">🚗 Road Accident Detection</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Dashboard</a>
+                <a href="/upload" class="nav-link">Upload</a>
+                <button class="btn btn-secondary btn-sm" onclick="toggleAlertPanel()">
+                    Alerts <span class="badge" id="alertCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Incident Dashboard</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="window.location.href='/upload'">
+                    Upload New Media
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Incidents</h3>
+                <div class="stat-value" id="totalIncidents">0</div>
+                <div class="stat-label">All time</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Review</h3>
+                <div class="stat-value" id="pendingCount">0</div>
+                <div class="stat-label">Awaiting confirmation</div>
+            </div>
+            <div class="stat-card">
+                <h3>Confirmed</h3>
+                <div class="stat-value" id="confirmedCount">0</div>
+                <div class="stat-label">Verified accidents</div>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Confidence</h3>
+                <div class="stat-value" id="avgConfidence">0%</div>
+                <div class="stat-label">Detection accuracy</div>
+            </div>
+        </div>
+
+        <!-- Incident List -->
+        <div class="incident-list">
+            <div class="incident-list-header">
+                <h2>Recent Incidents</h2>
+                <div class="filters">
+                    <select class="filter-select" id="statusFilter" onchange="loadIncidents()">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="dismissed">Dismissed</option>
+                    </select>
+                    <select class="filter-select" id="sortBy" onchange="loadIncidents()">
+                        <option value="timestamp">Sort by Date</option>
+                        <option value="confidence">Sort by Confidence</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="incidentTableContainer">
+                <table class="incident-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Source File</th>
+                            <th>Media Type</th>
+                            <th>Confidence</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incidentTableBody">
+                        <!-- Incidents will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Panel -->
+    <div class="alert-panel" id="alertPanel">
+        <div class="alert-panel-header">
+            <h3>Recent Alerts</h3>
+            <button class="btn btn-sm" onclick="markAllRead()">Mark All Read</button>
+        </div>
+        <div id="alertList">
+            <!-- Alerts will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Incident Detail Modal -->
+    <div class="modal" id="incidentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Incident Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="incidentDetail">
+                <!-- Incident details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
